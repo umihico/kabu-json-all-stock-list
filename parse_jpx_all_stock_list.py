@@ -1,5 +1,5 @@
 # https://www.jpx.co.jp/markets/statistics-equities/misc/01.htmlに公開されている
-# https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xlsをダウンロードして、パーズして、jsonにして出力する
+# https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xlsxをダウンロードして、パーズして、jsonにして出力する
 
 import requests
 import pandas as pd
@@ -7,11 +7,12 @@ import os
 import json
 
 # Define the URL to download the Excel file
-url = "https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xls"
+url = "https://www.jpx.co.jp/markets/statistics-equities/misc/tvdivq0000001vg2-att/data_j.xlsx"
 
 # Download the file
 response = requests.get(url)
-filename = "data_j.xls"
+response.raise_for_status()
+filename = "data_j.xlsx"
 
 # Save the file locally
 with open(filename, 'wb') as file:
